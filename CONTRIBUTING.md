@@ -30,10 +30,10 @@ La CI (`.github/workflows/tests.yml`) compila l'app ed esegue i test a ogni push
 - Una PR = una modifica; screenshot o video per le modifiche UI
 
 ## Pubblicare una release (manutentori)
-1. Aggiorna `MARKETING_VERSION` nel progetto e la [roadmap](docs/roadmap.md).
-2. Crea e invia il tag: `git tag -a v0.6.0 -m "Noty 0.6" && git push origin v0.6.0`.
-3. La Action `Release` compila l'`.ipa` non firmato con il flag `ALTSTORE` e prepara una release in bozza con `Noty.ipa` allegato.
-4. Scrivi le note e pubblica la release. Il sito [noty.paluello.me](https://noty.paluello.me) e la sorgente `altstore.json` la mostrano al deploy successivo.
+1. Aggiorna `MARKETING_VERSION` nel progetto, la [roadmap](docs/roadmap.md) e scrivi le note in `docs/release-notes/vX.Y.Z.md`.
+2. Da GitHub: **Actions → Release → Run workflow**, con la versione (es. `v1.0.0`). La Action compila l'`.ipa` non firmato con il flag `ALTSTORE`, crea il tag e pubblica la release con le note e `Noty.ipa` allegato.
+   In alternativa invia un tag (`git tag -a v1.0.0 -m "Noty 1.0" && git push origin v1.0.0`): ottieni una release in bozza con le note del file, da pubblicare a mano.
+3. Il sito [noty.paluello.me](https://noty.paluello.me) e la sorgente `altstore.json` la mostrano al deploy successivo (ogni notte, o lanciando a mano "Deploy noty.paluello.me" nel repo del portfolio).
 
 ## Codice di condotta
 Il progetto adotta il [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).

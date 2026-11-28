@@ -8,7 +8,8 @@
 | **0.4 — "Ascolto"** | Audio | AUD-1,2,3 |
 | **0.5** | Ricerca | ORG-8 (OCR con Vision, on-device) |
 | **0.6** | Editor rifatto | Tela unica (ADR-0020), barra in Liquid Glass (ADR-0023); DAT-6 anticipato alla 0.3 (ADR-0018) |
-| **1.0** | Stabile | Bug fix, accessibilità, docs in inglese, release AltStore stabile |
+| **1.0** | Prima release pubblica | I contenuti fino alla 0.6, release AltStore/SideStore (28 novembre 2026) |
+| **1.x** | Rifiniture | Bug fix, accessibilità, docs in inglese, iPadOS 18 (PR #6) |
 | **dopo la 1.0** | | Viewer iPhone (ADR-0016), annotazione PDF, cifratura |
 
 ## Prima di scrivere codice (milestone 0)

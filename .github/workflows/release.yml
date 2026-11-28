@@ -1,16 +1,24 @@
 name: Release
 
-# Al push di un tag "v*" (es. v0.6.0 o v0.7.0-beta.1) compila l'.ipa per
-# AltStore/SideStore e prepara una release in bozza con il file allegato.
-# Scrivi le note nella bozza su GitHub e pubblicala: il sito
-# noty.paluello.me la mostra al deploy successivo (ogni notte, o a mano).
+# Compila l'.ipa non firmata per AltStore/SideStore e la allega a una release.
+# Le note stanno in docs/release-notes/<versione>.md.
 #
-#   git tag -a v0.6.0 -m "Noty 0.6" && git push origin v0.6.0
+# - Da Actions → Release → Run workflow con la versione (es. v1.0.0):
+#   crea il tag e pubblica subito la release.
+# - Al push di un tag "v*": prepara una release in bozza, da pubblicare a mano.
+#     git tag -a v1.0.0 -m "Noty 1.0" && git push origin v1.0.0
+#
+# Il sito noty.paluello.me la mostra al deploy successivo (ogni notte, o a mano).
 
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Pubblica subito la release con questo tag (es. v1.0.0). Vuoto: solo l'.ipa come artefatto."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -53,11 +61,36 @@ jobs:
           name: Noty-ipa
           path: build/Noty.ipa
 
+      - name: Check release notes
+        id: notes
+        env:
+          VERSION: ${{ inputs.version != '' && inputs.version || github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          f="docs/release-notes/${VERSION}.md"
+          if [ -f "$f" ]; then echo "path=$f" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "$INPUT_VERSION" ] && [ ! -f "$f" ]; then
+            echo "::error::Manca $f"; exit 1
+          fi
+
+      - name: Publish release
+        if: inputs.version != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: Noty ${{ inputs.version }}
+          prerelease: ${{ contains(inputs.version, '-') }}
+          body_path: ${{ steps.notes.outputs.path }}
+          files: build/Noty.ipa
+
       - name: Draft release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           draft: true
+          name: Noty ${{ github.ref_name }}
           prerelease: ${{ contains(github.ref_name, '-') }}
+          body_path: ${{ steps.notes.outputs.path }}
+          generate_release_notes: ${{ steps.notes.outputs.path == '' }}
           files: build/Noty.ipa
-          generate_release_notes: true
