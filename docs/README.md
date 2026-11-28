@@ -1,16 +1,17 @@
 # Guida alla documentazione
 
-- Aggiornato: 2026-11-18
+- Aggiornato: 2026-11-28
 - Risponde a: a che punto è Noty, com'è fatta e dove trovare ogni documento
 
 Per installare Noty basta il [README](../README.md). Questa guida è per chi vuole capire il
 progetto o lavorarci.
 
-> **Stato: versione 0.6.0**, prima release per AltStore e SideStore. Libreria, scrittura,
+> **Stato: versione 1.0.0**, prima release pubblica per AltStore e SideStore. Libreria, scrittura,
 > forme, testo e immagini, registrazione delle lezioni, ricerca nella scrittura ed
 > esportazione sono implementate. L'editor della 0.6 (tela unica, barra in Liquid Glass)
 > è stato provato su iPad il 18 novembre 2026; restano da verificare su iPad vero alcuni
-> casi elencati nella [roadmap](roadmap.md).
+> casi elencati nella [roadmap](roadmap.md). Le novità di ogni versione sono in
+> [release-notes](release-notes/).
 
 ## Come è fatta
 L'app è `Noty.xcodeproj` (interfaccia SwiftUI in `Noty/`). La logica sta nel pacchetto
@@ -34,5 +35,5 @@ L'app è `Noty.xcodeproj` (interfaccia SwiftUI in `Noty/`). La logica sta nel pa
 
 ## Lingua
 L'app è in inglese e italiano. Questa documentazione è in italiano e sarà tradotta in
-inglese prima della 1.0; codice, issue e commit sono in inglese
+inglese più avanti; codice, issue e commit sono in inglese
 ([ADR-0015](adr/0015-localizzazione-e-lingua-docs.md)).
