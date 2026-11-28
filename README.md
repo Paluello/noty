@@ -107,6 +107,11 @@ entrate e spese sono pubbliche.
 - Hai un'idea? Apri una [proposta](https://github.com/Paluello/noty/issues/new?template=feature.md).
   Prima dai un'occhiata alla [visione](docs/vision.md): Noty vuole restare semplice.
 
+## Come è fatta
+Noty l'ha disegnata [Mattia Paluello](https://paluello.me). Il codice l'ha scritto Claude,
+un modello di intelligenza artificiale di Anthropic: Mattia l'ha guidato, ha controllato il
+risultato e l'ha provato sul suo iPad. Le scelte di progetto sono negli [ADR](docs/adr).
+
 ## Contribuire
 Il codice è aperto e i contributi sono benvenuti: leggi [CONTRIBUTING.md](CONTRIBUTING.md).
 Per capire com'è fatta l'app c'è la [guida alla documentazione](docs/README.md).
@@ -128,7 +133,8 @@ students. No subscriptions, ads, accounts or limits, ever.
 SideStore, or download `Noty.ipa` from the [latest release](https://github.com/Paluello/noty/releases/latest).
 Requires iPadOS 26. The app is localized in English and Italian; project docs are in
 Italian for now and will be translated before 1.0 ([ADR-0015](docs/adr/0015-localizzazione-e-lingua-docs.md)).
-Code, issues and commits are in English. Support the project on
+Code, issues and commits are in English. Designed by Mattia Paluello; the code was written
+by Claude (Anthropic) under his direction. Support the project on
 [Open Collective](https://opencollective.com/paluello-me).
 
 </details>
