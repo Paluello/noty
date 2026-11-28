@@ -134,7 +134,7 @@ SideStore, or download `Noty.ipa` from the [latest release](https://github.com/P
 Requires iPadOS 26. The app is localized in English and Italian; project docs are in
 Italian for now and will be translated before 1.0 ([ADR-0015](docs/adr/0015-localizzazione-e-lingua-docs.md)).
 Code, issues and commits are in English. Designed by Mattia Paluello; the code was written
-by Claude (Anthropic) under his direction. Support the project on
+by Claude (Anthropic) under Mattia's direction. Support the project on
 [Open Collective](https://opencollective.com/paluello-me).
 
 </details>
